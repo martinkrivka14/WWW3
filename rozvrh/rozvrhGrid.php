@@ -10,7 +10,7 @@ class RozvrhGrid{
         $jmenoUcitele = $_POST['jmenoUcitele'] ?? '';
 
 
-        foreach($rozvrh as $item) {
+        foreach($rozvrh as $item):
             // filtr podle třídy
             if ($nazevTridy !== '' && $item->class != $nazevTridy) {
                 continue; // přeskočíme, pokud se neshoduje
@@ -23,7 +23,7 @@ class RozvrhGrid{
 
             // přidání do gridu
             $grid[$item->day][$item->lesson][] = $item;
-        }
+        endforeach;
          
         return $grid;
     }

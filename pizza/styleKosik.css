@@ -1,18 +1,20 @@
 body {
     background-color: #f0f2f5;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
     margin: 0;
     padding: 0;
-
     min-height: 100vh;
     padding-top: 60px;
 }
 
+
 .cart-container {
+    display: grid !important;
+    grid-template-columns: repeat(3, 33%) !important;
     background-color: #ffffff;
-    width: 100%;
-    max-width: 500px;
+    width: 91%;
     padding: 40px;
+    margin: 30px;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
@@ -34,10 +36,13 @@ h2 {
     border-bottom: 2px solid #ffa000;
 }
 
+
+
+
 h3 {
     font-size: 14px;
     text-transform: uppercase;
-    color: #666;
+    color:#333;
     margin-top: 25px;
     margin-bottom: 10px;
     letter-spacing: 0.5px;
@@ -84,3 +89,65 @@ li::before {
 .btn-back:hover {
     background-color: #f57c00;
 }
+
+.doruceni{
+    display: block;
+    grid-template-columns: repeat(1, 100%);
+    background-color: white;
+    position: relative;
+    margin-left: 40%;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: #222 20px;
+    max-width: 20%;
+
+}
+
+.polozka{
+    min-height: 400px;
+    min-width: 33%;
+    margin: 30px;
+}
+
+strong{
+    color: #d32f2f;
+}
+
+h2{
+    color: red;
+    border: #222 2px;
+    border-radius: 10px;
+    margin: 10px;
+}
+
+.remove {
+    color: #888;
+    text-decoration: underline; 
+    margin-top: 5px;
+}
+
+.remove:hover {
+    color: #d32f2f; 
+    background-color: #ffebee; 
+    text-decoration: none;
+}
+
+.cancel {
+    border: 1px solid #d32f2f;
+    color: #d32f2f;
+    background-color: white;
+    text-transform: uppercase;
+    font-size: 18;
+    letter-spacing: 0.5px;
+}
+
+.cancel:hover {
+    background-color: #d32f2f;
+    color: white;
+}
+
+.buttonCancel{
+    margin-left: 50px;
+}
+
+

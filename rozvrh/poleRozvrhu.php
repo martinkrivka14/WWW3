@@ -1,7 +1,7 @@
 <?php
 
 
-class poleRozvrhu{ //objekt pole rozvrhu
+class poleRozvrhu{ //trida pole rozvrhu
     public string $subject;
     public string $class;
     public string $teacher;
@@ -11,7 +11,7 @@ class poleRozvrhu{ //objekt pole rozvrhu
     public string $day;
 
 
-    public function __construct($subject,$class,$teacher,$group,$numberOfGroups,$lesson,$day) //jeho konstruktor
+    public function __construct($subject,$class,$teacher,$group,$numberOfGroups,$lesson,$day) //konstruktor
     {
         $this->subject = $subject;
         $this->class = $class;

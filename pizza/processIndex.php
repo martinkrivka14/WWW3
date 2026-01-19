@@ -1,17 +1,10 @@
 <?php
 
-
+require_once("prisada.php");
+require_once("zaklad.php");
+require_once("pizzaClass.php");
 session_start();
 
-
-
-
-// po submitu formuláře se sem odešlou data na server a do kosiku se propisi
-//zde bude logika pro zpracovani formulare a pridani do kosiku
-
-
-
-//submitnuty formular 
 
 
 if(empty($_POST)){
@@ -28,16 +21,41 @@ if(empty($_POST)){
 
 if(isset($_POST['zaklad']) && isset($_POST['prisada'])){
 
-$zaklad = trim(htmlspecialchars($_POST['zaklad'])) ?? null;
+$cena = 0;
+
+$vsechny_pizzy = [];
+
+$zaklad = ($_POST['zaklad']) ?? null;
 $prisady = $_POST['prisada'] ?? [];
+
+
+$obj = unserialize($zaklad);
+$cena += $obj->cena;
+
+foreach($prisady as $prisada){
+    $obj = unserialize($prisada);
+    $cena += $obj->cena;
+}
+
+$random = rand(1, 1000);
+
+$id = $cena+$random;
+
+$nova_pizza = new pizzaClass($id,$cena, $zaklad,$prisady);
+
+
+
+$pizzy = $_SESSION['vsechny_pizzy'] ?? [];
+
+array_push($pizzy, $nova_pizza);
 
 }
 
-if(!empty($zaklad) && !empty($prisady)){
+if (!empty($zaklad) && !empty($prisady)) {
 
-    header("Location: /pizza/kosik.php", true, 303);
-    $_SESSION['zaklad'] = $zaklad;
-    $_SESSION['prisady'] = $prisady;
+    $_SESSION['vsechny_pizzy'] = $pizzy;
+    header("Location: /pizza/index.php", true, 303);
+    exit;
 }
 else{
     echo 'Vyplnte zaklad a prisady spravne.';

@@ -1,6 +1,7 @@
 <?php
 
-require_once("Zaklad.php");
+require_once("zaklad.php");
+require_once("pizzaClass.php");
 
 class PizzaForm{
 
@@ -27,7 +28,7 @@ class PizzaForm{
     foreach($seznamZakladu as $zaklad){
 
         echo "<label for='" . $zaklad->nazev . "'></label>";
-        echo "<input type='radio' name='zaklad' value='" . $zaklad->nazev . "'>" . $zaklad->nazev . " - " . $zaklad->cena . " Kč<br>";
+        echo "<input type='radio' name='zaklad' value='" . serialize($zaklad) . "'>" . $zaklad->nazev . " - " . $zaklad->cena . " Kč<br>";
 
     }
 
@@ -52,6 +53,9 @@ class PizzaForm{
         $ananas = new Prisada("Ananas", 25);
         array_push($prisady, $ananas);
 
+        $slanina = new Prisada("Slanina", 15);
+        array_push($prisady, $slanina);
+
         return $prisady;
 
     }
@@ -64,7 +68,7 @@ class PizzaForm{
         foreach($seznamPrisad as $prisada){
 
             echo "<label for='" . $prisada->nazev . "'></label>";
-            echo "<input type='checkbox' name='prisada[]' value='" . $prisada->nazev . "'>" . $prisada->nazev . " - " . $prisada->cena . " Kč<br>";
+            echo "<input type='checkbox' name='prisada[]' value='" . serialize($prisada) . "'>" . $prisada->nazev . " - " . $prisada->cena . " Kč<br>";
 
         }
 

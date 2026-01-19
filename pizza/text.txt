@@ -1,7 +1,10 @@
-// models - Zaklad.php, Prisada.php
+// models - Zaklad.php, Prisada.php PizzaClass.php
 // view - index.php, kosik.php
-//controllers - PizzaForm.php, ProcessIndex.php, ProcessKosik.php
+//controllers - PizzaForm.php, ProcessIndex.php, ProcessKosik.php, processRemove.php
 
 
 
 pro Kosik php -   //misto kazde prisady a zakladu se pro kazdy objekt pizzy vypise cena prisady a zaklad ty budou mit button odebrat z kosiku/
+
+
+// ctrl + shift + r  ---restart
